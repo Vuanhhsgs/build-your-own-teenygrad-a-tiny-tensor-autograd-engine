@@ -39,8 +39,14 @@ class LazyBuffer:
         self.dtype = np.array(np_array).dtype
         self._np = np.array(np_array)
 
-# Step 5 - lazybuffer_const (not yet solved)
-# TODO: implement
+# Step 5 - lazybuffer_const
+import numpy as np
+def const(value, shape):
+
+    ans = np.full(shape, value, dtype = np.float32)
+    ans = LazyBuffer(ans)
+    return ans
+LazyBuffer.const = staticmethod(const)
 
 # Step 6 - rand (not yet solved)
 # TODO: implement
