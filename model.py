@@ -31,8 +31,13 @@ def make_op_enums():
     MovementOps = Enum("MovementOps", ["RESHAPE", "EXPAND", "PERMUTE"])
     return UnaryOps, BinaryOps, ReduceOps, MovementOps
 
-# Step 4 - LazyBuffer (not yet solved)
-# TODO: implement
+# Step 4 - LazyBuffer
+class LazyBuffer:
+    def __init__(self, np_array):
+        # TODO: wrap np_array as an ndarray and expose shape and dtype
+        self.shape = np.array(np_array).shape
+        self.dtype = np.array(np_array).dtype
+        self._np = np.array(np_array)
 
 # Step 5 - lazybuffer_const (not yet solved)
 # TODO: implement
