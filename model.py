@@ -100,8 +100,25 @@ def lazybuffer_binary_e(self, op, other):
     
     pass
 
-# Step 9 - lazybuffer_r (not yet solved)
-# TODO: implement
+# Step 9 - lazybuffer_r
+def r(self, op, axis):
+    # TODO: reduce the underlying array along axis (SUM or MAX), keeping reduced dims as size 1
+  
+    if op.name == "MAX":
+        if(axis == 0):
+            ans = np.max(self._np, axis = 0).reshape(1, -1)
+        elif(axis == 1):
+            ans = np.max(self._np, axis = 1).reshape(-1, 1)
+        else:
+            ans = np.max(self._np).reshape(1,1)
+    elif op.name == "SUM":
+        if(axis == 0):
+            ans = np.sum(self._np, axis = 0).reshape(1, -1)
+        elif(axis == 1):
+            ans = np.sum(self._np, axis = 1).reshape(-1, 1)
+        else:
+            ans = np.sum(self._np).reshape(1,1)
+    return LazyBuffer(ans)
 
 # Step 10 - lazybuffer_reshape (not yet solved)
 # TODO: implement
