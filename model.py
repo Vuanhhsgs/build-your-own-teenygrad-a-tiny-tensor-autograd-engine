@@ -79,8 +79,26 @@ def e(self, op):
 
 LazyBuffer.e = e
 
-# Step 8 - lazybuffer_binary_e (not yet solved)
-# TODO: implement
+# Step 8 - lazybuffer_binary_e
+def lazybuffer_binary_e(self, op, other):
+    # TODO: apply a binary elementwise op between two LazyBuffers, return a new LazyBuffer
+    if op.name == "ADD":
+        val = self._np + other._np
+    elif op.name == "SUB":
+        val = self._np - other._np
+    elif op.name == "MUL":
+        val = self._np * other._np
+    elif op.name == "DIV":
+        val = self._np/other._np
+    elif op.name == "CMPLT":
+        val = (self._np < other._np).astype(np.float32)
+    elif op.name == "MAX":
+        val = (self._np >= other._np).astype(int) * self._np + (self._np < other._np).astype(int) * other._np
+    ans = LazyBuffer(val)
+    return ans
+    
+    
+    pass
 
 # Step 9 - lazybuffer_r (not yet solved)
 # TODO: implement
