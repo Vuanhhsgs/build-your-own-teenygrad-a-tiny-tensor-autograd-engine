@@ -139,8 +139,25 @@ def permute(self, order):
     # TODO: return a new LazyBuffer with axes reordered according to order
     return LazyBuffer(np.transpose(self._np, order))
 
-# Step 13 - Function (not yet solved)
-# TODO: implement
+# Step 13 - Function
+class Function:
+    def __init__(self, *tensors):
+        # TODO: record needs_input_grad, requires_grad, and parents for backprop
+        self.needs_input_grad = [t.requires_grad for t in tensors]
+        needs_input_grad = []
+        require_grad = False
+        for t in tensors:
+            if(t.requires_grad==None):
+                require_grad = None 
+                break
+            if(t.requires_grad == True):
+                require_grad = True 
+            
+                
+
+        self.requires_grad = require_grad
+        if require_grad:
+            self.parents = tensors
 
 # Step 14 - function_forward_backward_stubs (not yet solved)
 # TODO: implement
